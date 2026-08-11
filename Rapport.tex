@@ -41,7 +41,9 @@
   {\normalfont\large\bfseries\color{slategray}}{\thesubsubsection\ --}{0.5em}{}
 
 % --- Liens
+\usepackage[hyphens]{url}
 \usepackage[colorlinks=true, linkcolor=black, urlcolor=black, citecolor=black]{hyperref}
+\Urlmuskip=0mu plus 1mu\relax
 
 \begin{document}
 
@@ -283,9 +285,9 @@ phosphatier marocain. Créé par dahir en \textbf{1920}, il a été transformé 
 en \textbf{2008} sous la dénomination \textit{OCP S.A.}, dont le capital reste majoritairement
 détenu par l'État marocain.
 
-Le Groupe s'appuie sur une position singulière : le Maroc détient la majeure partie des réserves
-mondiales de phosphate, ce qui fait de l'OCP l'un des premiers exportateurs mondiaux de roche
-phosphatée et de ses dérivés. Son activité couvre toute la chaîne de valeur :
+Le Groupe s'appuie sur une position singulière : le Maroc détient \textbf{plus de 70\,\%} des
+réserves mondiales de phosphate, ce qui fait de l'OCP l'un des premiers exportateurs mondiaux de
+roche phosphatée et de ses dérivés. Son activité couvre toute la chaîne de valeur :
 
 \begin{itemize}
   \item \textbf{l'extraction} de la roche phosphatée dans les bassins miniers ;
@@ -304,9 +306,10 @@ l'exportation.
 
 \subsection{Le site de Jorf Lasfar}
 
-La plateforme de \textbf{Jorf Lasfar} est implantée sur la côte atlantique, à \textbf{17\,km} au sud-ouest de la ville
-d'\textbf{El Jadida}. Mise en service au cours des années
-1980, elle constitue aujourd'hui l'un des plus grands complexes de production d'engrais au monde.
+La plateforme de \textbf{Jorf Lasfar} est implantée sur la côte atlantique, à \textbf{17\,km} au
+sud-ouest de la ville d'\textbf{El Jadida}. Mise en service en \textbf{1984}, elle
+s'étend sur environ \textbf{1\,800 hectares} et constitue aujourd'hui la plus grande plateforme
+de production d'engrais phosphatés au monde.
 
 Le choix de ce site répond à une logique industrielle claire. Il réunit sur un même lieu :
 
@@ -314,8 +317,8 @@ Le choix de ce site répond à une logique industrielle claire. Il réunit sur u
   \item \textbf{un accès direct à la mer}, avec un port permettant l'importation du soufre et
         de l'ammoniac nécessaires au procédé, et l'exportation des produits finis ;
   \item \textbf{l'approvisionnement en roche phosphatée} depuis le bassin de Khouribga,
-        acheminée par un \textit{slurry pipeline} qui transporte le phosphate sous forme de
-        pulpe et a remplacé le transport ferroviaire ;
+        acheminée sur \textbf{235\,km} par un \textit{slurry pipeline} qui transporte le
+        phosphate sous forme de pulpe et a remplacé le transport ferroviaire ;
   \item \textbf{les utilités} indispensables au procédé : production d'énergie, dessalement
         et traitement de l'eau.
 \end{itemize}
@@ -520,7 +523,8 @@ Granulométrie
   & Un calibre irrégulier donne une répartition inégale de l'engrais au champ. \\
 Acidité libre
   & Titrage acido-basique
-  & --- % TODO : relever la valeur cible
+  & --- % TODO : relever la valeur cible sur la fiche produit du site.
+    % Les spécifications commerciales courantes du TSP donnent 3,5 % max.
   & Un excès corrode les silos et convoyeurs et rend le produit collant ; c'est aussi le signe d'une attaque incomplète. \\
 Dureté des granulés
   & Résistance à l'écrasement (duromètre)
@@ -1009,5 +1013,62 @@ comment une installation se conduit réellement : à partir de quelques grandeur
 permanence, d'indicateurs comparés d'un poste à l'autre, et de l'expérience des opérateurs, qui
 complète ce que montrent les écrans. C'est cette manière de raisonner que je retiens pour la
 suite de ma formation.
+
+% ═════════════════════════════════════════════════════════════════
+\section*{Sources}
+\addcontentsline{toc}{section}{Sources}
+% ═════════════════════════════════════════════════════════════════
+
+\noindent\textbf{\textcolor{headingblue}{Sources internes au site}}
+
+\vspace{0.2cm}
+
+Ce sont les sources principales de ce rapport : elles ne sont pas publiées et ont été consultées
+sur place pendant le stage.
+
+\begin{itemize}
+  \item les \textbf{vues de conduite} de l'unité 107F, consultées en salle de contrôle
+        (figures~\ref{fig:index} et \ref{fig:reacteur} à \ref{fig:refroidissement}) ;
+  \item les \textbf{relevés de production} de l'unité : bilan par poste et bilan des
+        consommations à 07\,h\,00 (figures~\ref{fig:bilan-poste} et \ref{fig:bilan-07h}) ;
+  \item les \textbf{entretiens} avec M. MAKSI Karim, encadrant, et avec les opérateurs de
+        conduite ;
+  \item les \textbf{fiches produit et procédures d'analyse} du laboratoire de contrôle qualité.
+\end{itemize}
+
+\vspace{0.5cm}
+
+\noindent\textbf{\textcolor{headingblue}{Sources institutionnelles}}
+
+\begin{itemize}
+  \item Groupe OCP, \textit{Notre parcours}.\\
+        \url{https://www.ocpgroup.ma/en/who-we-are/our-journey}
+  \item Groupe OCP, \textit{Opérations industrielles}.\\
+        \url{https://www.ocpgroup.ma/en/what-we-do/industrial-operations}
+  \item Groupe OCP, \textit{Débuts des travaux du complexe chimique de Jorf Lasfar}.\\
+        \url{https://www.ocpgroup.ma/en/commencement-work-jorf-lasfar-phosphate-industrial-complex}
+  \item Groupe OCP, \textit{Mise en service du Slurry Pipeline reliant Khouribga à Jorf
+        Lasfar}.\\
+        \url{https://www.ocpgroup.ma/en/commissioning-slurry-pipeline-connecting-khouribga-jorf-lasfar}
+\end{itemize}
+
+\vspace{0.5cm}
+
+\noindent\textbf{\textcolor{headingblue}{Références techniques sur le procédé}}
+
+\begin{itemize}
+  \item Commission européenne, Joint Research Centre, \textit{Best Available Techniques
+        Reference Document for the Manufacture of Large Volume Inorganic Chemicals ---
+        Ammonia, Acids and Fertilisers} (BREF LVIC-AAF). Document de référence couvrant la
+        fabrication des superphosphates, la granulation et le traitement des gaz.\\
+        \url{https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2022-03/LVIC-AAF.pdf}
+  \item International Fertiliser Society, \textit{Triple superphosphate (TSP)}, FerTech Inform.
+        Réaction de fabrication, spécifications produit et voies de granulation.\\
+        \url{https://fertechinform.org/knowledgebase/triple-superphosphate-tsp/}
+\end{itemize}
+
+\vspace{0.4cm}
+
+\noindent\footnotesize\textit{Pages consultées le 11 août 2026.}\normalsize
 
 \end{document}
