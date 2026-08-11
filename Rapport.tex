@@ -325,8 +325,15 @@ d'abord converti en \textbf{acide sulfurique} ; celui-ci attaque la roche phosph
 produire l'\textbf{acide phosphorique} ; ce dernier sert enfin de base à la fabrication des
 \textbf{engrais}, parmi lesquels le TSP, le DAP, le MAP et les formules NPK.
 
-% TODO (facultatif) : photo ou schéma de la plateforme, ou synoptique
-% soufre -> acide sulfurique -> acide phosphorique -> engrais.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{site-jorf-lasfar.jpg}
+\caption{Entrée de la plateforme industrielle de Jorf Lasfar.}
+\label{fig:site}
+\end{figure}
+
+% TODO (facultatif) : ajouter un synoptique soufre -> acide sulfurique ->
+% acide phosphorique -> engrais.
 
 \subsection{Organisation du site et cadre du stage}
 
@@ -335,6 +342,13 @@ Le stage s'est déroulé au sein de l'atelier de production du TSP, sur la ligne
 phosphatée et l'acide en granulés d'engrais, ainsi que les installations qui leur sont
 associées : traitement des gaz, production d'air chaud, stockage du fuel et distribution
 électrique. Elle fonctionne en continu, les équipes se relayant en trois postes de huit heures.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=10.6cm]{visite-site.jpg}
+\caption{Visite des installations sur le site de Jorf Lasfar.}
+\label{fig:visite}
+\end{figure}
 
 % TODO : à compléter avec Wassila, car cette partie dépend de l'atelier d'accueil.
 %   - l'entité ou la direction qui a accueilli le stage ;
@@ -609,16 +623,7 @@ S'y ajoutent les \textbf{relevés de production}, qui rassemblent les tonnages e
 consommations de la journée écoulée et permettent de situer une observation ponctuelle dans le
 fonctionnement moyen de la ligne.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.52\textwidth]{visite-site.jpg}
-\caption{Visite des installations sur le site de Jorf Lasfar.}
-\label{fig:visite}
-\end{figure}
-
 % TODO : préciser le nombre de visites d'atelier et le temps passé en salle de contrôle.
-
-\FloatBarrier
 
 \subsection{Observations menées}
 
@@ -631,12 +636,12 @@ fonctionnement de la ligne sans prétendre en représenter la moyenne.
 
 La réaction se déroule dans deux ensembles distincts. Le premier (figure~\ref{fig:reacteur})
 reçoit la \textbf{roche phosphatée} et l'acide, et produit la bouillie dans une série de cuves
-agitées. Sa conduite repose entièrement sur des \textbf{rapports} affichés en permanence :
-rapport acide sur phosphate, rapport recyclage sur bouillie, rapport liquide de lavage sur
-acide à 54\,\%. Ce sont eux qui fixent la recette, donc la teneur en
+agitées. Sa conduite repose entièrement sur des \textbf{rapports} affichés en permanence : acide à 54\,\% sur phosphate
+(1,09 au moment du relevé), recyclage sur bouillie (5,82), liquide de lavage sur acide à
+54\,\% (0,36). Ce sont eux qui fixent la recette, donc la teneur en
 P\textsubscript{2}O\textsubscript{5} et l'acidité libre que le laboratoire mesurera ensuite. La
-vue affiche également l'avancement du poste en cours --- 211 tonnes produites à une vitesse de
-128\,t/h lors du relevé --- et la qualité en cours de fabrication.
+vue affiche également l'avancement du poste en cours --- 424 tonnes produites à une vitesse de
+82\,t/h --- et la qualité en cours de fabrication.
 
 \begin{figure}[htbp]
 \centering
@@ -751,6 +756,34 @@ recyclage et, par là, qui règle le régime de la granulation.
 
 % TODO : demander pourquoi une partie des cribles était arrêtée (entretien, redondance,
 % adaptation au débit) et à quelle fréquence les toiles sont changées.
+
+\FloatBarrier
+
+\subsubsection{Le refroidissement}
+
+Le refroidissement dispose de sa propre vue, partagée avec la production d'air chaud
+(figure~\ref{fig:refroidissement}). Le produit conforme sorti du criblage y traverse un
+refroidisseur (AE02) balayé par un courant d'air, avant d'être repris vers l'enrobage.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{dcs-refroidissement.jpg}
+\caption{Synoptique du refroidissement et de l'air chaud.}
+\label{fig:refroidissement}
+\end{figure}
+
+La vue réunit deux circuits. Celui de l'\textbf{air de refroidissement}, maintenu en légère
+dépression pour que les poussières ne s'échappent pas et soient dirigées vers l'assainissement.
+Et celui de l'\textbf{air chaud}, produit dans un échangeur (AE06) alimenté en vapeur basse
+pression et régulé autour de 117\,\textdegree C au moment du relevé.
+
+C'est l'étape qui sépare un produit encore chaud d'un produit stockable. Un granulé mis en tas
+avant d'avoir été refroidi continue de dégager de l'humidité, qui se recondense dans la masse et
+provoque le mottage. Le refroidissement n'améliore donc pas la qualité du granulé : il la
+conserve jusqu'au stockage.
+
+% TODO : demander à l'encadrant à quoi sert précisément l'air chaud produit sur cette
+% vue (conditionnement de l'air de refroidissement ? appoint au sécheur ?).
 
 \FloatBarrier
 
