@@ -1,0 +1,990 @@
+\documentclass[11pt]{article}
+
+% --- Encodage / langue / police
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{mathpazo}
+\usepackage{amsmath}
+
+% --- Mise en page
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.4}
+\usepackage{float}
+\usepackage{placeins}
+
+% --- Tableaux et figures
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{booktabs}
+\usepackage{array, tabularx}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows,positioning}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=2pt, itemsep=2pt, parsep=0pt, left=1.2em}
+
+% --- Couleurs et titres
+\usepackage{xcolor}
+\definecolor{navyblue}{RGB}{23, 37, 84}
+\definecolor{headingblue}{RGB}{30, 84, 138}
+\definecolor{slategray}{RGB}{71, 85, 105}
+\definecolor{ocpgreen}{RGB}{0, 122, 94}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\clearpage\normalfont\huge\bfseries\color{navyblue}}{\thesection\ --}{0.5em}{}
+\titleformat{\subsection}
+  {\normalfont\Large\bfseries\color{headingblue}}{\thesubsection\ --}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalfont\large\bfseries\color{slategray}}{\thesubsubsection\ --}{0.5em}{}
+
+% --- Liens
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=black, citecolor=black]{hyperref}
+
+\begin{document}
+
+% ═════════════════════════════════════════════════════════════════
+% PAGE DE GARDE
+% ═════════════════════════════════════════════════════════════════
+\begin{titlepage}
+  \thispagestyle{empty}
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{0pt}
+
+  \begin{center}
+
+    % ── Logos ────────────────────────────────────────────────
+    \begin{center}
+      \includegraphics[height=1.8cm]{Logo-ESITH.png}
+      \hfill
+      \includegraphics[height=2.0cm]{Logo-OCP.png}
+    \end{center}
+
+    \vspace{1.0cm}
+
+    % ── Institutions ─────────────────────────────────────────
+    {\Large \textsc{ESITH}}\\[0.2cm]
+    {\large \textsc{Génie Industriel}}\\[0.2cm]
+    {\large \textsc{Groupe OCP -- Site de Jorf Lasfar, El Jadida}}\\
+
+    \vspace{1.3cm}
+
+    % ── Titre ────────────────────────────────────────────────
+    \rule{1\textwidth}{0.6pt}\\[0.8cm]
+
+    {\large \textit{\textcolor{slategray}{Stage d'observation}}}\\[0.5cm]
+
+    {\huge \bfseries \textcolor{navyblue}{Impact des étapes de production sur le conditionnement du TSP}}\\[0.8cm]
+
+    \rule{1\textwidth}{0.6pt}
+
+    \vspace{0.6cm}
+
+    {\normalsize \textcolor{slategray}{du 14 juillet au 13 août 2026}}
+
+    \vspace{1.1cm}
+
+    % ── Auteur ───────────────────────────────────────────────
+    {\textit{Rapport rédigé par}}\\
+    {\Large \textsc{ABOUALKACEM Wassila}}\\[0.5cm]
+
+    \vspace{1.1cm}
+
+    % ── Encadrement ──────────────────────────────────────────
+    \rule{0.7\textwidth}{0.6pt}\\[0.3cm]
+
+    {\normalsize \textit{Encadré par}}\\[0.15cm]
+    {\normalsize MAKSI Karim}\\[0.3cm]
+
+    \rule{0.7\textwidth}{0.6pt}
+
+    \vspace{0.8cm}
+
+    {\textbf{2025 • 2026}}
+
+  \end{center}
+\end{titlepage}
+
+% ═════════════════════════════════════════════════════════════════
+% REMERCIEMENTS
+% ═════════════════════════════════════════════════════════════════
+\newpage
+\thispagestyle{empty}
+\vspace*{2cm}
+
+{\Huge \bfseries \textcolor{navyblue}{Remerciements}}
+
+\vspace{1.5cm}
+
+\setlength{\parindent}{0.5in}
+\setstretch{1.8}
+\itshape
+
+% TODO : personnaliser ces remerciements.
+Je tiens à exprimer ma sincère gratitude à toutes les personnes qui ont contribué au bon
+déroulement de ce stage d'observation.
+
+\vspace{0.4cm}
+
+Je remercie tout particulièrement mon encadrant, \textbf{M. MAKSI Karim}, pour son accueil,
+sa disponibilité et le temps qu'il a consacré à m'expliquer le fonctionnement de l'atelier
+et les différentes étapes du procédé.
+
+\vspace{0.4cm}
+
+Je remercie également l'ensemble du personnel du site de Jorf Lasfar rencontré durant ce mois,
+pour sa disponibilité et la clarté de ses explications, ainsi que le \textbf{Groupe OCP} pour
+m'avoir ouvert ses portes.
+
+\vspace{0.4cm}
+
+Mes remerciements vont enfin au corps professoral de l'\textbf{ESITH} pour la formation reçue,
+qui m'a permis d'aborder ce stage avec les repères nécessaires.
+
+\upshape
+\setstretch{1.4}
+\setlength{\parindent}{0pt}
+
+% ═════════════════════════════════════════════════════════════════
+% RÉSUMÉ
+% ═════════════════════════════════════════════════════════════════
+\newpage
+\thispagestyle{empty}
+\vspace*{2cm}
+
+{\Huge \bfseries \textcolor{navyblue}{Résumé}}
+
+\vspace{1.5cm}
+
+\setlength{\parindent}{0.5in}
+\setstretch{1.8}
+\itshape
+
+Ce rapport présente le travail réalisé lors d'un stage d'observation d'un mois au sein du
+\textbf{Groupe OCP}, sur la plateforme chimique de \textbf{Jorf Lasfar} (El Jadida), dans le
+cadre de la formation en \textbf{Génie Industriel} à l'ESITH.
+
+\vspace{0.4cm}
+
+Le stage a porté sur le \textbf{Triple Superphosphate (TSP)}, un engrais phosphaté produit sur
+le site, et plus précisément sur la relation entre les étapes de sa fabrication et la qualité
+de son conditionnement. L'objectif était d'observer la ligne de production, d'en comprendre
+l'enchaînement, et d'identifier les paramètres des étapes amont --- réaction, granulation,
+séchage et criblage --- susceptibles d'influencer l'état du produit fini au
+moment de son conditionnement.
+
+\vspace{0.4cm}
+
+Les observations, menées en atelier et en salle de contrôle, font ressortir trois étapes
+déterminantes : le \textbf{séchage}, qui fixe l'humidité résiduelle des granulés et se règle
+sur une consigne unique de température en sortie ; la \textbf{granulation}, dont le circuit de
+recyclage fait circuler environ dix fois plus de matière que le débit de produit fini ; et
+l'\textbf{enrobage}, seule étape dont la finalité est directement le stockage.
+
+\vspace{0.4cm}
+
+Le rapport décrit d'abord l'organisme d'accueil et le site de production, puis le procédé de
+fabrication du TSP et son conditionnement, avant de présenter les observations menées et les
+constats qui en découlent.
+
+\vspace{0.4cm}
+
+\textbf{Mots-clés :} OCP, Jorf Lasfar, TSP, engrais phosphatés, granulation, conditionnement,
+qualité produit, génie industriel.
+
+\upshape
+\setstretch{1.4}
+\setlength{\parindent}{0pt}
+
+% ═════════════════════════════════════════════════════════════════
+% TABLE DES MATIÈRES
+% ═════════════════════════════════════════════════════════════════
+\newpage
+\tableofcontents
+\newpage
+
+\listoffigures
+\newpage
+
+% ═════════════════════════════════════════════════════════════════
+\section*{Notations et sigles}
+\addcontentsline{toc}{section}{Notations et sigles}
+% ═════════════════════════════════════════════════════════════════
+
+\noindent\textbf{\textcolor{headingblue}{Sigles}}
+
+\begin{description}[leftmargin=2.6cm, style=nextline, font=\normalfont\bfseries, itemsep=1pt]
+  \item[DAP] Phosphate diammonique
+  \item[DCS] Système numérique de contrôle-commande
+  \item[ESITH] École Supérieure des Industries du Textile et de l'Habillement
+  \item[MAP] Phosphate monoammonique
+  \item[NPK] Engrais composé (azote, phosphore, potassium)
+  \item[OCP] Office Chérifien des Phosphates
+  \item[TSP] Triple Superphosphate
+\end{description}
+
+\vspace{0.6cm}
+
+\noindent\textbf{\textcolor{headingblue}{Notations}}
+
+\begin{description}[leftmargin=2.6cm, style=nextline, font=\normalfont\bfseries, itemsep=1pt]
+  \item[$m_1,\ m_2$] Masses de l'échantillon avant et après passage à l'étuve
+  \item[$H$] Taux d'humidité du produit, en \%
+  \item[$m_i$] Masse retenue sur le tamis $i$
+  \item[$G$] Part de l'échantillon comprise dans l'intervalle granulométrique visé, en \%
+  \item[$\rho$] Masse volumique de la bouillie, en kg/m\textsuperscript{3}
+  \item[$Q_p$] Débit de produit fini, en t/h
+  \item[$Q_r$] Débit de la bande de recyclage, en t/h
+  \item[$R$] Taux de recyclage, $R = Q_r / Q_p$
+  \item[$P$] Tonnage de produit fini sur une période
+  \item[$t_m$] Heures de marche sur la même période
+  \item[$V$] Vitesse de production, $V = P / t_m$
+  \item[$C$] Consommation d'une matière ou d'une utilité sur la période
+  \item[$c$] Consommation spécifique, $c = C / P$
+  \item[$T_s$] Température en sortie de sécheur
+  \item[$H_e,\ H_s$] Humidité du produit à l'entrée et à la sortie du sécheur
+  \item[$E$] Débit d'eau évaporée au séchage
+\end{description}
+\newpage
+
+% ═════════════════════════════════════════════════════════════════
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+% ═════════════════════════════════════════════════════════════════
+
+% TODO : 3 courts paragraphes suffisent.
+%   1. Le contexte : le phosphate au Maroc, l'OCP, l'importance des engrais.
+%   2. Le cadre : stage d'observation d'un mois, Jorf Lasfar, Génie Industriel.
+%   3. Le sujet et le plan : pourquoi s'intéresser au lien production/conditionnement,
+%      et comment le rapport est organisé.
+
+Le phosphate constitue la principale ressource minière du Maroc, qui détient les plus
+importantes réserves mondiales. Le Groupe OCP, qui en assure l'extraction et la valorisation,
+transforme une part croissante de cette ressource en engrais destinés à l'agriculture.
+
+Ce rapport rend compte d'un stage d'observation d'un mois effectué sur la plateforme chimique
+de Jorf Lasfar, consacré au Triple Superphosphate (TSP) et à la question suivante : dans quelle
+mesure les étapes de production influencent-elles la qualité du conditionnement du produit fini ?
+
+Le document s'organise en trois parties : la présentation de l'organisme d'accueil, la
+description du produit et de son procédé de fabrication, puis les missions d'observation
+et les constats qui en résultent.
+
+% ═════════════════════════════════════════════════════════════════
+\section{Présentation de l'organisme d'accueil}
+% ═════════════════════════════════════════════════════════════════
+
+\subsection{Le Groupe OCP}
+
+Le \textbf{Groupe OCP} (Office Chérifien des Phosphates) est l'opérateur historique du secteur
+phosphatier marocain. Créé par dahir en \textbf{1920}, il a été transformé en société anonyme
+en \textbf{2008} sous la dénomination \textit{OCP S.A.}, dont le capital reste majoritairement
+détenu par l'État marocain.
+
+Le Groupe s'appuie sur une position singulière : le Maroc détient la majeure partie des réserves
+mondiales de phosphate, ce qui fait de l'OCP l'un des premiers exportateurs mondiaux de roche
+phosphatée et de ses dérivés. Son activité couvre toute la chaîne de valeur :
+
+\begin{itemize}
+  \item \textbf{l'extraction} de la roche phosphatée dans les bassins miniers ;
+  \item \textbf{la valorisation chimique}, qui transforme la roche en acide phosphorique puis
+        en engrais ;
+  \item \textbf{la commercialisation} de ces produits sur les marchés internationaux.
+\end{itemize}
+
+L'activité industrielle est répartie entre les \textbf{sites miniers} --- principalement
+Khouribga, Benguerir, Youssoufia et Boucraâ --- et les \textbf{plateformes chimiques} de
+\textbf{Jorf Lasfar} et de \textbf{Safi}, situées sur le littoral atlantique afin de faciliter
+l'exportation.
+
+% TODO (facultatif) : insérer ici un organigramme simplifié du Groupe,
+% ou une carte du Maroc localisant les sites miniers et les plateformes chimiques.
+
+\subsection{Le site de Jorf Lasfar}
+
+La plateforme de \textbf{Jorf Lasfar} est implantée sur la côte atlantique, à \textbf{17\,km} au sud-ouest de la ville
+d'\textbf{El Jadida}. Mise en service au cours des années
+1980, elle constitue aujourd'hui l'un des plus grands complexes de production d'engrais au monde.
+
+Le choix de ce site répond à une logique industrielle claire. Il réunit sur un même lieu :
+
+\begin{itemize}
+  \item \textbf{un accès direct à la mer}, avec un port permettant l'importation du soufre et
+        de l'ammoniac nécessaires au procédé, et l'exportation des produits finis ;
+  \item \textbf{l'approvisionnement en roche phosphatée} depuis le bassin de Khouribga,
+        acheminée par un \textit{slurry pipeline} qui transporte le phosphate sous forme de
+        pulpe et a remplacé le transport ferroviaire ;
+  \item \textbf{les utilités} indispensables au procédé : production d'énergie, dessalement
+        et traitement de l'eau.
+\end{itemize}
+
+La transformation suit un enchaînement classique de l'industrie phosphatière : le soufre est
+d'abord converti en \textbf{acide sulfurique} ; celui-ci attaque la roche phosphatée pour
+produire l'\textbf{acide phosphorique} ; ce dernier sert enfin de base à la fabrication des
+\textbf{engrais}, parmi lesquels le TSP, le DAP, le MAP et les formules NPK.
+
+% TODO (facultatif) : photo ou schéma de la plateforme, ou synoptique
+% soufre -> acide sulfurique -> acide phosphorique -> engrais.
+
+\subsection{Organisation du site et cadre du stage}
+
+Le stage s'est déroulé au sein de l'atelier de production du TSP, sur la ligne repérée
+\textbf{unité 107F}. Cette unité réunit l'ensemble des équipements qui transforment la roche
+phosphatée et l'acide en granulés d'engrais, ainsi que les installations qui leur sont
+associées : traitement des gaz, production d'air chaud, stockage du fuel et distribution
+électrique. Elle fonctionne en continu, les équipes se relayant en trois postes de huit heures.
+
+% TODO : à compléter avec Wassila, car cette partie dépend de l'atelier d'accueil.
+%   - l'entité ou la direction qui a accueilli le stage ;
+%   - un organigramme simplifié du service ;
+%   - la place de l'atelier TSP dans l'organisation du site ;
+%   - le rôle de l'encadrant, M. MAKSI Karim.
+
+% ═════════════════════════════════════════════════════════════════
+\section{Le TSP : produit et procédé de fabrication}
+% ═════════════════════════════════════════════════════════════════
+
+\subsection{Le TSP et son usage}
+
+Le \textbf{Triple Superphosphate (TSP)} est un engrais phosphaté simple, c'est-à-dire qu'il
+n'apporte qu'un seul élément fertilisant majeur : le phosphore, exprimé en \textbf{P\textsubscript{2}O\textsubscript{5}}.
+Sa teneur élevée en phosphore assimilable en fait un engrais concentré, apprécié pour les
+cultures nécessitant un apport phosphaté important. Son constituant actif est le phosphate
+monocalcique $\mathrm{Ca(H_2PO_4)_2}$, obtenu sous forme monohydratée.
+
+Il se présente sous forme de \textbf{granulés}, ce qui facilite son stockage, son transport et
+son épandage. C'est précisément cette forme granulée qui rend la question du conditionnement
+sensible : la tenue mécanique, l'humidité et la granulométrie du produit déterminent sa capacité
+à être stocké et manipulé sans dégradation.
+
+% TODO : compléter avec les caractéristiques exactes du TSP produit sur le site
+% (teneur en P2O5, granulométrie visée, humidité cible, dureté).
+% Ces valeurs sont à demander à l'encadrant ou à relever dans les fiches produit.
+
+\subsection{Les étapes de production}
+
+La fabrication du TSP repose sur l'attaque de la roche phosphatée par l'\textbf{acide
+phosphorique}, suivie d'une mise en forme du produit sous forme de granulés. La roche, dont le
+constituant principal est la fluorapatite, réagit selon :
+
+\begin{equation*}
+\mathrm{Ca_5(PO_4)_3F} \;+\; 7\,\mathrm{H_3PO_4} \;+\; 5\,\mathrm{H_2O}
+\;\longrightarrow\; 5\,\mathrm{Ca(H_2PO_4)_2}\cdot\mathrm{H_2O} \;+\; \mathrm{HF}
+\end{equation*}
+
+Le phosphore, peu soluble dans la roche, se retrouve ainsi sous une forme assimilable par les
+plantes. Cette réaction constitue la première étape de la ligne ; toutes les suivantes ne font
+que mettre le produit en forme et le stabiliser. L'enchaînement observé est le suivant
+(figure~\ref{fig:ligne_tsp}) :
+
+\begin{itemize}
+  \item \textbf{Réaction} --- les \textit{intrants} sont mis en contact : la roche phosphatée
+        est attaquée par l'acide phosphorique. C'est l'étape qui détermine la composition
+        chimique du produit.
+  \item \textbf{Granulation} --- la bouillie réactionnelle est mise en forme de granulés.
+  \item \textbf{Séchage} --- l'humidité des granulés est réduite.
+  \item \textbf{Criblage} --- les granulés sont triés selon leur taille. Seuls ceux compris
+        dans l'intervalle visé, soit \textbf{2 à 4\,mm}, sont retenus ; les granulés trop gros
+        sont broyés et rejoignent, avec les fines, la tête de ligne.
+  \item \textbf{Refroidissement} --- les granulés conformes sont refroidis à l'air avant
+        d'être enrobés, afin qu'ils ne reprennent pas d'humidité en refroidissant en tas.
+  \item \textbf{Enrobage} --- un agent anti-mottant est appliqué à leur surface pour les
+        protéger pendant le stockage et le transport.
+  \item \textbf{Stockage} --- le produit conforme est mis en stock, avant commercialisation.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  bloc/.style={draw=navyblue!65, fill=navyblue!5, rounded corners=2pt, align=center,
+               minimum width=26mm, minimum height=10mm, inner sep=4pt},
+  fl/.style={->, >=stealth, draw=navyblue!70, semithick}]
+\node[bloc] (rea)  at (0,0)      {Réaction};
+\node[bloc] (gra)  at (4.6,0)    {Granulation};
+\node[bloc] (sec)  at (4.6,-2)   {Séchage};
+\node[bloc] (cri)  at (0,-2)     {Criblage};
+\node[bloc] (ref)  at (0,-4)     {Refroidissement};
+\node[bloc] (enr)  at (4.6,-4)   {Enrobage};
+\node[bloc] (sto)  at (2.3,-6)   {Stockage};
+\node[anchor=east, slategray] (int) at (-2.4,0) {\textit{Intrants}};
+\draw[fl] (int) -- (rea);
+\draw[fl] (rea) -- (gra);
+\draw[fl] (gra) -- (sec);
+\draw[fl] (sec) -- (cri);
+\draw[fl] (cri) -- (ref);
+\draw[fl] (ref) -- (enr);
+\draw[fl] (enr.south) |- (sto.east);
+\draw[fl, dashed, draw=slategray] (cri.north) -- (rea.south)
+      node[midway, left=3pt, slategray, font=\footnotesize, align=right]
+      {refus broyés\\et fines};
+% points de prélèvement pour le contrôle qualité
+\tikzset{ctrl/.style={circle, draw=ocpgreen, fill=ocpgreen!12, text=ocpgreen,
+                      inner sep=1pt, minimum size=5.5mm, font=\scriptsize\bfseries}}
+\node[ctrl] at (6.6,0)     {C1};
+\node[ctrl] at (6.6,-2)    {C2};
+\node[ctrl] at (-2.1,-2)   {C3};
+\node[ctrl] at (2.3,-7.05) {C4};
+\end{tikzpicture}
+\caption{Étapes de production du TSP et points de prélèvement.}
+\label{fig:ligne_tsp}
+\end{figure}
+
+La ligne est conduite depuis une \textbf{salle de contrôle}, au moyen d'un système numérique
+de contrôle-commande. Chaque équipement y dispose d'une vue rassemblant ses mesures, ses
+commandes et ses alarmes ; une vue d'index (figure~\ref{fig:index}) les recense toutes et
+donne, à elle seule, la composition complète de l'unité.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{dcs-index-107f.jpg}
+\caption{Vue d'index de l'unité 107F.}
+\label{fig:index}
+\end{figure}
+
+Cette vue confirme la présence, entre le criblage et le stockage, du \textbf{refroidissement}
+et de l'\textbf{enrobage}. Elle montre aussi que la ligne ne se limite pas à la transformation
+du produit : le traitement des gaz --- prélavage, lavage final, évaporation d'ammoniac, lavage
+à la soude --- et les utilités occupent à eux seuls autant de vues que le procédé lui-même.
+
+% TODO : faire confirmer par l'encadrant l'ordre des deux dernières étapes
+% (refroidissement puis enrobage) et la nature de l'agent d'enrobage utilisé.
+
+\FloatBarrier
+
+\subsection{Le conditionnement et le stockage}
+
+Le \textbf{conditionnement} désigne la mise en état du produit fini avant son stockage puis sa
+commercialisation. C'est à ce stade que se révèlent les défauts hérités des étapes amont :
+
+\begin{itemize}
+  \item la \textbf{prise en masse} (mottage) du produit en stock ;
+  \item une \textbf{humidité résiduelle} trop élevée ;
+  \item un \textbf{taux de fines} et un dégagement de \textbf{poussières} importants ;
+  \item une \textbf{granulométrie} hors de l'intervalle visé.
+\end{itemize}
+
+L'enrobage appliqué en fin de ligne limite la prise en masse, mais il ne corrige rien : posé
+sur un produit trop humide ou mal calibré, il ne fait que retarder l'apparition du défaut.
+
+Aucun de ces défauts ne naît au conditionnement lui-même : chacun est la conséquence d'un
+réglage des étapes précédentes. C'est ce lien que la partie suivante examine.
+
+% ═════════════════════════════════════════════════════════════════
+\section{Le contrôle qualité du TSP en laboratoire}
+% ═════════════════════════════════════════════════════════════════
+
+La qualité du TSP ne se constate pas au conditionnement : elle se surveille tout au long de la
+ligne. Des échantillons sont prélevés à des points fixes --- repérés \textbf{C1} à \textbf{C4}
+sur la figure~\ref{fig:ligne_tsp} --- puis analysés au laboratoire ou à l'aide d'appareils
+portables sur site. Les résultats sont comparés aux spécifications ; tout écart doit être
+signalé à la production afin d'ajuster le procédé avant que le lot ne soit perdu.
+
+\subsection{Les paramètres suivis}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.4cm} p{3.5cm} p{2.2cm} X}
+\toprule
+Paramètre & Méthode & Spécification & Pourquoi c'est critique \\
+\midrule
+Teneur en P\textsubscript{2}O\textsubscript{5}
+  & Dosage chimique (volumétrie ou spectrophotométrie)
+  & 46\,\% $\pm$ 1\,\%
+  & Paramètre commercial : le client paie au pourcentage. Un lot à 44\,\% est déclassé, voire refusé. \\
+Taux d'humidité
+  & Gravimétrie : pesée avant et après passage à l'étuve
+  & $<$ 2\,\%
+  & Au-delà, le produit s'agglomère en silo (effet « ciment ») et perd la fluidité nécessaire à l'épandage. \\
+Granulométrie
+  & Tamisage mécanique sur une série de tamis
+  & 90\,\% entre 2 et 4\,mm
+  & Un calibre irrégulier donne une répartition inégale de l'engrais au champ. \\
+Acidité libre
+  & Titrage acido-basique
+  & --- % TODO : relever la valeur cible
+  & Un excès corrode les silos et convoyeurs et rend le produit collant ; c'est aussi le signe d'une attaque incomplète. \\
+Dureté des granulés
+  & Résistance à l'écrasement (duromètre)
+  & --- % TODO : relever la valeur cible
+  & Des granulés friables se cassent au transport : poussières et pertes de matière. \\
+\bottomrule
+\end{tabularx}
+\caption{Analyses de laboratoire réalisées sur le TSP et spécifications visées.}
+\label{tab:analyses}
+\end{table}
+
+Deux de ces analyses se déduisent directement de pesées. Le \textbf{taux d'humidité} s'obtient
+en pesant l'échantillon avant et après passage à l'étuve :
+
+\begin{equation*}
+H = \frac{m_1 - m_2}{m_1}\times 100
+\end{equation*}
+
+La \textbf{granulométrie} s'exprime de la même manière, comme la part de l'échantillon retenue
+par les tamis de l'intervalle visé :
+
+\begin{equation*}
+G = \frac{\sum_i m_i}{m_{\text{total}}}\times 100
+\end{equation*}
+
+La spécification de 90\,\% signifie donc que neuf granulés sur dix, en masse, doivent se situer
+entre 2 et 4\,mm.
+
+\subsection{Points de prélèvement et fréquences}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.2cm} p{3.6cm} X}
+\toprule
+Point & Emplacement & Analyses et fréquence \\
+\midrule
+C1 & Sortie granulateur & Teneur en P\textsubscript{2}O\textsubscript{5}, toutes les 2 à 4\,h \\
+C2 & Sortie sécheur     & Taux d'humidité, en continu ou toutes les heures \\
+C3 & Sortie tamis       & Granulométrie, toutes les 2\,h environ \\
+C4 & Silo de stockage   & Contrôle avant expédition (P\textsubscript{2}O\textsubscript{5}, humidité) \\
+\bottomrule
+\end{tabularx}
+\caption{Points de prélèvement le long de la ligne et fréquence des analyses.}
+\label{tab:prelevements}
+\end{table}
+
+\subsection{Conduite à tenir en cas de dérive}
+
+Lorsqu'un résultat sort de la fourchette, l'information est remontée à la production, qui agit
+sur le paramètre correspondant :
+
+\begin{itemize}
+  \item une \textbf{teneur en P\textsubscript{2}O\textsubscript{5}} insuffisante ou une
+        \textbf{acidité libre} élevée renvoient au \textbf{dosage de l'acide} à la réaction ;
+  \item une \textbf{humidité} trop forte renvoie à la \textbf{température de séchage} ;
+  \item un \textbf{calibre} hors spécification renvoie au \textbf{réglage des tamis} et au
+        taux de recyclage.
+\end{itemize}
+
+Le contrôle qualité ferme ainsi la boucle : il relie chaque défaut constaté sur le produit fini
+au réglage de l'étape qui en est responsable. C'est exactement la logique développée dans la
+partie suivante.
+
+% ═════════════════════════════════════════════════════════════════
+\section{Missions et démarche d'observation}
+% ═════════════════════════════════════════════════════════════════
+
+\subsection{Objectif du stage}
+
+S'agissant d'un stage d'\textbf{observation}, il ne s'agissait ni de conduire une étude chiffrée
+ni de proposer une modification du procédé, mais de comprendre une ligne de production dans son
+ensemble et d'en restituer le fonctionnement.
+
+La question posée par l'encadrant au début du stage était la suivante : parmi les étapes de
+fabrication du TSP, lesquelles déterminent l'état du produit fini au moment de son
+conditionnement, et de quelle manière ? Elle a orienté toutes les observations : plutôt que de
+décrire chaque équipement pour lui-même, il fallait chercher, à chaque étape, le paramètre sur
+lequel l'opérateur agit et l'effet de ce paramètre sur le produit livré en aval.
+
+% TODO : reformuler avec les termes exacts employés par M. MAKSI au début du stage.
+
+\subsection{Démarche suivie}
+
+L'observation s'est appuyée sur trois sources complémentaires :
+
+\begin{itemize}
+  \item \textbf{les visites de l'atelier}, qui permettent de suivre le produit d'un bout à
+        l'autre de la ligne et de voir son aspect changer d'une étape à l'autre ;
+  \item \textbf{la salle de contrôle}, où les vues de conduite donnent accès aux grandeurs
+        réellement suivies --- débits, températures, densités, pressions, intensités des
+        moteurs. C'est là que la logique du procédé apparaît le plus clairement, car chaque
+        vue montre en même temps ce qui entre, ce qui sort et ce qui est régulé ;
+  \item \textbf{les échanges avec l'encadrant et les opérateurs}, qui relient ces grandeurs à
+        ce qui est constaté sur le produit et indiquent ce que l'on surveille en priorité.
+\end{itemize}
+
+S'y ajoutent les \textbf{relevés de production}, qui rassemblent les tonnages et les
+consommations de la journée écoulée et permettent de situer une observation ponctuelle dans le
+fonctionnement moyen de la ligne.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.52\textwidth]{visite-site.jpg}
+\caption{Visite des installations sur le site de Jorf Lasfar.}
+\label{fig:visite}
+\end{figure}
+
+% TODO : préciser le nombre de visites d'atelier et le temps passé en salle de contrôle.
+
+\FloatBarrier
+
+\subsection{Observations menées}
+
+Les observations sont présentées dans l'ordre du procédé. Pour chaque étape sont indiqués les
+équipements concernés, les grandeurs suivies en conduite et l'état du produit à la sortie. Les
+valeurs citées sont celles relevées au moment de l'observation ; elles illustrent le
+fonctionnement de la ligne sans prétendre en représenter la moyenne.
+
+\subsubsection{La réaction}
+
+La réaction se déroule dans deux ensembles distincts. Le premier (figure~\ref{fig:reacteur})
+reçoit la \textbf{roche phosphatée} et l'acide, et produit la bouillie dans une série de cuves
+agitées. Sa conduite repose entièrement sur des \textbf{rapports} affichés en permanence :
+rapport acide sur phosphate, rapport recyclage sur bouillie, rapport liquide de lavage sur
+acide à 54\,\%. Ce sont eux qui fixent la recette, donc la teneur en
+P\textsubscript{2}O\textsubscript{5} et l'acidité libre que le laboratoire mesurera ensuite. La
+vue affiche également l'avancement du poste en cours --- 211 tonnes produites à une vitesse de
+128\,t/h lors du relevé --- et la qualité en cours de fabrication.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{dcs-reacteur.jpg}
+\caption{Synoptique du réacteur TSP.}
+\label{fig:reacteur}
+\end{figure}
+
+Le second ensemble est le \textbf{préneutraliseur} AM01 (figure~\ref{fig:preneutraliseur}). Il
+reçoit, chacun par sa propre ligne de dosage, l'acide phosphorique sous deux concentrations
+(29\,\% et 54\,\%), l'acide sulfurique à 98\,\%, l'ammoniac gazeux et le liquide récupéré au
+lavage des gaz --- ce dernier point est notable : les effluents du traitement des gaz ne sont
+pas rejetés mais réinjectés en tête de procédé.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{dcs-preneutraliseur.jpg}
+\caption{Synoptique du préneutraliseur.}
+\label{fig:preneutraliseur}
+\end{figure}
+
+La bouillie qui en sort est envoyée au granulateur par deux pompes. Deux grandeurs y sont
+suivies : son \textbf{débit} et sa \textbf{densité}, de l'ordre de
+1\,700\,kg/m\textsuperscript{3}. La densité est un indicateur direct de la teneur en eau de la
+bouillie : plus elle est faible, plus la quantité d'eau à évaporer au séchage sera importante.
+Un réglage effectué ici se répercute donc sur la charge du sécheur, deux étapes plus loin.
+
+% TODO : demander à l'encadrant (i) si les concentrations 29 % et 54 % désignent bien
+% la teneur en P2O5, et (ii) quel est le rôle de l'ammoniac dans la recette TSP.
+
+\FloatBarrier
+
+\subsubsection{La granulation}
+
+Le granulateur (figure~\ref{fig:granulateur}) est un tambour rotatif dans lequel la bouillie
+est pulvérisée sur un lit de matière solide en mouvement. Il reçoit la bouillie des deux
+ensembles de réaction, de l'ammoniac liquide et de la vapeur, ainsi que --- et c'est l'essentiel
+--- la matière recyclée ramenée du criblage par un élévateur et une bande.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{dcs-granulateur.jpg}
+\caption{Synoptique du granulateur.}
+\label{fig:granulateur}
+\end{figure}
+
+Le rapport entre ces deux flux est frappant : la bande de recyclage pesait
+\textbf{782,8\,t/h} au moment du relevé, pour un débit de produit fini de \textbf{75,2\,t/h},
+soit un taux de recyclage
+
+\begin{equation*}
+R = \frac{Q_r}{Q_p} = \frac{782{,}8}{75{,}2} \approx 10.
+\end{equation*}
+
+La granulation ne fonctionne donc pas en un seul passage : environ dix fois le tonnage produit
+circule en permanence dans la boucle avant d'atteindre le calibre visé. La matière recyclée
+sert à la fois de support de granulation et de régulateur d'humidité, et c'est son débit qui
+fixe le régime de fonctionnement de l'ensemble.
+
+\FloatBarrier
+
+\subsubsection{Le séchage}
+
+Le séchage est l'étape la plus instrumentée de la ligne (figure~\ref{fig:secheur}). L'air chaud
+est produit dans une chambre de combustion alimentée en fuel --- 1\,625\,kg/h au moment du
+relevé --- avec du propane pour l'allumage et de l'air de combustion. Les gaz atteignent près de
+\textbf{960\,\textdegree C} à la sortie de la chambre, puis cèdent leur chaleur aux granulés dans
+le sécheur rotatif.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{dcs-secheur.jpg}
+\caption{Synoptique du sécheur.}
+\label{fig:secheur}
+\end{figure}
+
+La grandeur réglée n'est pas la température de la flamme mais celle mesurée \textbf{en sortie de
+sécheur} : un régulateur la maintient à une consigne de \textbf{90\,\textdegree C}
+(88,6\,\textdegree C mesurés) en agissant sur le débit de fuel. C'est le paramètre le plus
+directement lié à la question posée par ce rapport, puisque c'est lui qui fixe l'humidité
+résiduelle des granulés, donc leur aptitude à être stockés sans motter. Le fait qu'il s'agisse
+d'une \textit{consigne} et non d'un maximum montre bien que le séchage est un compromis.
+
+L'ensemble du circuit est par ailleurs maintenu en \textbf{dépression} --- de $-60$ à
+$-304$\,mmH\textsubscript{2}O selon les points de mesure --- de sorte que les poussières soient
+aspirées vers les cyclones et le circuit de lavage des gaz plutôt que de s'échapper dans
+l'atelier.
+
+\FloatBarrier
+
+\subsubsection{Le criblage et le broyage}
+
+Le produit séché est distribué sur deux batteries de quatre cribles
+(figure~\ref{fig:criblage}). Des répartiteurs, dont l'ouverture se règle depuis la salle de
+contrôle, permettent de charger davantage certains cribles et d'en isoler d'autres : au moment
+de l'observation, une partie d'entre eux était à l'arrêt et le produit réparti sur les autres.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{dcs-criblage.jpg}
+\caption{Synoptique du criblage et du broyage.}
+\label{fig:criblage}
+\end{figure}
+
+Les refus --- les granulés trop gros --- tombent dans quatre broyeurs dont l'intensité absorbée
+est affichée en permanence, entre 28 et 30\,A. Cette intensité renseigne indirectement sur la
+quantité de refus produite, donc sur la qualité de la granulation en amont. Le broyat et les
+fines rejoignent la bande de recyclage, pesée en continu à \textbf{791,7\,t/h} lors du relevé.
+
+Le criblage n'est donc pas un simple tri de fin de ligne : c'est lui qui alimente le circuit de
+recyclage et, par là, qui règle le régime de la granulation.
+
+% TODO : demander pourquoi une partie des cribles était arrêtée (entretien, redondance,
+% adaptation au débit) et à quelle fréquence les toiles sont changées.
+
+\FloatBarrier
+
+\subsubsection{Les relevés de production}
+
+Deux vues rassemblent les résultats de la conduite. La première
+(figure~\ref{fig:bilan-poste}) donne le bilan de production \textbf{par poste}. La journée
+précédant le relevé, les trois postes avaient pesé 686, 704 et 701 tonnes de produit fini, soit
+\textbf{2\,091 tonnes} en 23\,h\,59 de marche, à une vitesse moyenne de \textbf{87\,t/h} ;
+1\,035\,m\textsuperscript{3} d'acide à 54\,\% et 1\,037 tonnes de phosphate y avaient été
+consommés.
+
+Les deux grandeurs que la vue calcule elle-même sont la \textbf{vitesse de production} et la
+\textbf{consommation spécifique} d'une matière ou d'une utilité :
+
+\begin{equation*}
+V = \frac{P}{t_m}
+\qquad\text{et}\qquad
+c = \frac{C}{P}
+\end{equation*}
+
+où $P$ est le tonnage produit sur la période, $t_m$ les heures de marche et $C$ la consommation
+relevée. On retrouve ainsi la vitesse affichée, $V = 2\,091 / 23{,}98 \approx 87$\,t/h.
+Rapporter une consommation à la tonne produite est ce qui rend deux postes comparables, quelle
+que soit la durée pendant laquelle la ligne a tourné.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{dcs-bilan-poste.jpg}
+\caption{Bilan de production par poste.}
+\label{fig:bilan-poste}
+\end{figure}
+
+La seconde (figure~\ref{fig:bilan-07h}) est le bilan des consommations arrêté à 07\,h\,00 :
+matières premières, mais aussi fuel, vapeur, eau potable, eau brute, air service et air
+instrument, énergie électrique et niveaux des bacs de stockage. L'enrobage y figure comme un
+poste de consommation à part entière, ce qui confirme qu'il s'agit bien d'une étape suivie et
+dosée, et non d'un simple traitement de finition.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{dcs-bilan-07h.jpg}
+\caption{Bilan des consommations à 07\,h\,00.}
+\label{fig:bilan-07h}
+\end{figure}
+
+\FloatBarrier
+
+% ═════════════════════════════════════════════════════════════════
+\section{Impact des étapes de production sur le conditionnement}
+% ═════════════════════════════════════════════════════════════════
+
+Selon l'approche indiquée par l'encadrant, chaque étape de la ligne est analysée selon la même
+grille : que se passe-t-il en cas d'\textbf{excès} et en cas de \textbf{manque}, et quelle en
+est la \textbf{conséquence sur le produit conditionné} ? Chaque étape possède en effet un point
+de fonctionnement optimal, et tout écart de part et d'autre se traduit par un défaut mesurable
+en aval.
+
+% TODO : c'est le cœur du rapport. Le tableau couvre les sept étapes et les cas les
+% plus significatifs sont développés en 5.1 ; reste à confronter chaque ligne aux
+% explications de l'encadrant et à ce qui a été constaté sur le produit lui-même.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.9cm} X X}
+\toprule
+Étape & En cas d'excès & En cas de manque \\
+\midrule
+Réaction    & Acidité libre élevée : produit hygroscopique, qui reprend l'humidité et motte en stock. & Attaque incomplète de la roche : teneur en P\textsubscript{2}O\textsubscript{5} assimilable insuffisante. \\
+Granulation & Granulés trop gros, agglomérats : refus au criblage et recyclage accru. & Granulation incomplète : excès de fines, poussières et recyclage élevé. \\
+Séchage     & Sur-séchage : granulés fragilisés, cassants, générant des poussières ; surconsommation d'énergie. & Humidité résiduelle : prise en masse du produit en stock. \\
+Criblage    & Tri trop sévère : rendement réduit, recyclage important. & Tri insuffisant : granulométrie hors spécification livrée au client. \\
+Refroidissement & Air de refroidissement excessif : consommation accrue, sans gain sur la tenue du produit. & Produit mis en stock encore chaud : il reprend l'humidité en refroidissant en tas et prend en masse. \\
+Enrobage    & Surdosage de l'agent : granulés gras, poussières collantes, surcoût matière. & Protection insuffisante contre la reprise d'humidité : mottage en silo et en sac. \\
+Stockage    & Hauteur ou durée de stockage excessive : tassement et mottage sous le poids. & Durée de repos insuffisante avant reprise : produit manipulé avant stabilisation. \\
+\bottomrule
+\end{tabularx}
+\caption{Grille d'analyse : effet d'un excès ou d'un manque à chaque étape sur le produit conditionné.}
+\label{tab:grille_impact}
+\end{table}
+
+% TODO : vérifier chaque ligne du tableau avec l'encadrant avant de la conserver.
+% Certaines conséquences sont générales au procédé et doivent être confirmées
+% par ce qui est réellement observé sur le site.
+
+\subsection{Les étapes les plus déterminantes}
+
+Toutes les étapes du tableau ci-dessus influent sur le produit conditionné, mais trois
+ressortent nettement des observations menées.
+
+\paragraph{Le séchage.} C'est l'étape où le lien avec le conditionnement est le plus direct et
+le mieux mesuré. L'humidité résiduelle des granulés dépend de la température en sortie de
+sécheur, maintenue à une consigne de 90\,\textdegree C en agissant sur le débit de fuel. Un
+écart se paie dans les deux sens : un séchage insuffisant laisse une humidité qui fera motter le
+produit en silo ; un séchage excessif rend les granulés cassants, qui se brisent à chaque
+reprise et génèrent fines et poussières. L'existence d'une consigne unique traduit exactement
+cet arbitrage.
+
+La quantité d'eau que le sécheur doit évaporer s'écrit, en notant $H_e$ et $H_s$ les humidités
+du produit à l'entrée et à la sortie :
+
+\begin{equation*}
+E = Q_e\,\frac{H_e - H_s}{100 - H_s}
+\end{equation*}
+
+Ce qui entre dans le sécheur n'est pas le seul produit fini mais l'ensemble du flux sortant du
+granulateur, recyclage compris --- de l'ordre de 850\,t/h. Une variation même faible de $H_e$
+change donc considérablement la charge du sécheur, et c'est bien le débit de fuel qui doit
+absorber cet écart.
+
+% TODO : relever H_e et H_s auprès du laboratoire pour chiffrer E sur un cas réel.
+
+\paragraph{La granulation et son circuit de recyclage.} Le débit de recyclage relevé en salle de
+contrôle --- de l'ordre de 780 à 790\,t/h --- est environ dix fois supérieur au débit de produit
+fini. Un défaut de granulation ne se traduit donc pas d'abord par un produit hors
+spécification : il se traduit par une augmentation du recyclage, qui charge le sécheur et les
+cribles et finit par limiter le débit de la ligne. C'est le paramètre qui relie le plus
+étroitement la qualité du produit et la productivité de l'installation.
+
+\paragraph{L'enrobage.} Dernière étape avant le stockage, c'est la seule dont la finalité soit
+directement le conditionnement : l'agent appliqué en surface limite la reprise d'humidité et la
+prise en masse pendant le stockage et le transport. Il ne rattrape cependant rien. Appliqué sur
+un produit trop humide ou mal calibré, il retarde le défaut sans l'empêcher. Son efficacité
+dépend entièrement du réglage des étapes qui le précèdent.
+
+% TODO : compléter chaque paragraphe par ce qui a été constaté sur le produit lui-même
+% (aspect, tenue, poussières) et par les explications données par l'encadrant.
+
+% ═════════════════════════════════════════════════════════════════
+\section{Bilan personnel}
+% ═════════════════════════════════════════════════════════════════
+
+Ce stage était mon premier contact avec un site industriel de cette taille. Ce que j'ai
+découvert, c'est l'écart entre le schéma d'un procédé et une ligne réellement en marche. Sur le
+papier, les étapes se suivent ; sur place, elles se répondent. Un réglage fait à la réaction se
+retrouve deux ou trois étapes plus loin, et c'est ce va-et-vient qui m'a demandé le plus de
+temps à saisir.
+
+Plusieurs notions vues en formation ont pris un sens concret :
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.9cm} X}
+\toprule
+Notion & Ce que j'en ai vu sur la ligne \\
+\midrule
+Régulation en boucle fermée & Une consigne de température en sortie de sécheur, tenue automatiquement en agissant sur le débit de fuel. \\
+Flux et recyclage & Une boucle qui fait circuler environ dix fois plus de matière que ce qui sort en produit fini. \\
+Contrôle qualité & Des prélèvements à points fixes, comparés à une spécification, et une remontée immédiate vers la production en cas d'écart. \\
+Indicateurs de production & Des bilans par poste : tonnage, heures de marche, consommations rapportées à la tonne. \\
+Organisation du travail & Trois équipes qui se relaient sur 24 heures, avec une passation à chaque changement de poste. \\
+Sécurité & Un arrêt d'urgence et des alarmes sur chaque vue de conduite, et une ligne maintenue en dépression pour contenir les poussières. \\
+\bottomrule
+\end{tabularx}
+\caption{Notions de génie industriel retrouvées sur le terrain.}
+\label{tab:bilan}
+\end{table}
+
+Je n'ai pas tout compris du premier coup, et quelques difficultés méritent d'être signalées :
+
+\begin{itemize}
+  \item le \textbf{vocabulaire} de l'atelier, assez éloigné de celui des cours : bouillie,
+        refus, fines, enrobage, boucle asservie ;
+  \item les \textbf{repères} des équipements --- AM01, AT04, TIC-138 --- qu'il faut avoir en
+        tête avant de pouvoir suivre une explication donnée en salle de contrôle ;
+  \item la \textbf{lecture des écrans}, qui affichent des centaines de valeurs à la fois ; il
+        m'a fallu plusieurs passages pour distinguer ce qui est mesuré de ce qui est réglé ;
+  \item l'\textbf{accès à certaines valeurs cibles} --- dureté des granulés, acidité libre ---
+        que je n'ai pas pu relever dans le temps du stage.
+\end{itemize}
+
+Ce que je retiens surtout, c'est qu'une ligne de production ne se juge pas sur une étape prise
+isolément. Un défaut constaté au conditionnement ne dit rien, à lui seul, de l'endroit où il est
+né : il faut remonter la ligne pour le comprendre. C'est cette habitude de chercher la cause en
+amont plutôt que de décrire le symptôme que ce stage m'aura le plus apportée.
+
+% ═════════════════════════════════════════════════════════════════
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+% ═════════════════════════════════════════════════════════════════
+
+La question posée au début de ce stage était de savoir quelles étapes de la fabrication du TSP
+déterminent l'état du produit au moment de son conditionnement. Après un mois passé en atelier
+et en salle de contrôle, j'en retiens trois :
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.6cm} p{4.6cm} X}
+\toprule
+Étape & Ce qui est réglé & Effet sur le produit conditionné \\
+\midrule
+Séchage & Température en sortie de sécheur, consigne 90\,\textdegree C & Humidité résiduelle, donc prise en masse en stock \\
+Granulation & Débit de la bande de recyclage, environ 780\,t/h pour 75\,t/h produits & Granulométrie et taux de fines \\
+Enrobage & Dosage de l'agent anti-mottant & Tenue du produit pendant le stockage et le transport \\
+\bottomrule
+\end{tabularx}
+\caption{Les trois étapes les plus déterminantes et leur effet.}
+\label{tab:conclusion}
+\end{table}
+
+Le conditionnement, lui, ne crée aucun de ces défauts : il les rend visibles. Un produit qui
+motte en silo, qui poussière à la reprise ou qui sort de l'intervalle 2--4\,mm renvoie toujours
+à un réglage effectué en amont, parfois plusieurs heures plus tôt.
+
+Un mois reste court, et plusieurs points sont restés ouverts :
+
+\begin{itemize}
+  \item rapprocher, sur une même période, les valeurs relevées en conduite et les résultats du
+        laboratoire, ce que je n'ai pas eu le temps de faire ;
+  \item chiffrer l'effet d'un écart de consigne au séchage sur l'humidité mesurée du produit ;
+  \item comprendre comment le taux de recyclage est arbitré au quotidien, entre qualité du
+        granulé et débit de la ligne.
+\end{itemize}
+
+Sur le plan personnel, ce stage m'a apporté davantage qu'un aperçu du procédé. Il m'a montré
+comment une installation se conduit réellement : à partir de quelques grandeurs suivies en
+permanence, d'indicateurs comparés d'un poste à l'autre, et de l'expérience des opérateurs, qui
+complète ce que montrent les écrans. C'est cette manière de raisonner que je retiens pour la
+suite de ma formation.
+
+% ═════════════════════════════════════════════════════════════════
+\section*{Webographie et sources}
+\addcontentsline{toc}{section}{Webographie et sources}
+% ═════════════════════════════════════════════════════════════════
+
+% TODO : lister les sources réellement utilisées, par exemple :
+%   - le site institutionnel du Groupe OCP (ocpgroup.ma) ;
+%   - la documentation interne consultée sur le site ;
+%   - les entretiens avec l'encadrant et les opérateurs.
+
+\end{document}
